@@ -1,0 +1,147 @@
+body {
+  font-family: 'Bitcount Single Ink', system-ui, sans-serif;
+  background: #000;
+  color: #fff;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden; /* sin scroll */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 🔹 título y nivel arriba */
+h1 {
+  margin-top: 20px;
+  margin-bottom: 5px;
+  font-size: 2rem;
+  text-align: center;
+}
+
+#info-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+/* 🔹 tablero centrado perfectamente */
+#game {
+  display: grid;
+  gap: 8px;
+  justify-content: center;
+  align-content: center;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -40%); /* 🔥 centra visualmente mejor */
+}
+
+/* 🔹 cuadrados */
+.square {
+  width: 80px;
+  height: 80px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: transform 0.2s, box-shadow 0.3s;
+}
+.square:hover {
+  transform: scale(1.1);
+}
+
+/* 🔹 efecto correcto */
+.correct {
+  position: relative;
+  z-index: 5;
+  animation: brillo 1.2s ease-in-out infinite alternate;
+  transform: scale(1.1);
+}
+
+@keyframes brillo {
+  0% {
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.6))
+            drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+  }
+  100% {
+    filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.9))
+            drop-shadow(0 0 25px rgba(255, 255, 255, 0.8));
+  }
+}
+
+/* 🔹 cartel de pérdida / inicio */
+.cartel-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  backdrop-filter: blur(4px); 
+  transition: opacity 0.5s ease;
+}
+
+.cartel-content {
+  background: rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 40px 60px;
+  text-align: center;
+  color: white;
+  box-shadow: 0 0 20px rgba(208, 108, 255, 0.4);
+  backdrop-filter: blur(6px);
+}
+
+.cartel-content h2 {
+  margin-bottom: 10px;
+  font-size: 1.8rem;
+  color: #e996fa;
+}
+
+.cartel-content p {
+  font-size: 1rem;
+  margin-bottom: 20px;
+}
+
+.cartel-content button {
+  padding: 12px 30px;
+  border: none;
+  border-radius: 8px;
+  background: #d06cff;
+  color: white;
+  cursor: pointer;
+  font-size: 1.1rem;
+  transition: background 0.3s;
+}
+.cartel-content button:hover {
+  background: #e243f7;
+}
+/* 🔹 Ajuste adicional para móviles (sin scroll ni recortes) */
+@media (max-width: 600px) {
+  body {
+    overflow: hidden;
+  }
+
+  #game {
+    transform: translate(-50%, -50%) scale(0.8); /* 🔥 mantiene centrado y visible */
+  }
+
+  .cartel-content {
+    transform: scale(0.9); /* 🔥 achica el cartel en pantallas chicas */
+    padding: 25px 30px;
+  }
+}
+
+@media (max-width: 400px) {
+  #game {
+    transform: translate(-50%, -50%) scale(0.7);
+  }
+
+  .cartel-content {
+    transform: scale(0.85);
+  }
+}
